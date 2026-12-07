@@ -4,6 +4,7 @@
 
 ### Features
 
+- Allow the local Docker device and API roles to exchange controller acknowledgments.
 - Renamed the presence subscriber MQTT example user from `online_receiver_sub` to `alarm_receiver_sub`; its `online/+/features/+` ACL is unchanged.
 - Allowed the shared device role to publish and `alarm_receiver_sub` to read `alarms/+/features/+/+`.
 
