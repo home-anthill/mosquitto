@@ -26,7 +26,6 @@ FROM dhi.io/eclipse-mosquitto:2
 
 COPY --from=builder /build/entrypoint /entrypoint
 
-# Keep destination directories created by COPY traversable by the broker user.
-COPY --from=plugin-builder --chmod=0755 /client_id_guard.so /usr/local/lib/client_id_guard.so
+COPY --from=plugin-builder /client_id_guard.so /client_id_guard.so
 
 ENTRYPOINT ["/entrypoint"]
