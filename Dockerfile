@@ -26,6 +26,6 @@ FROM dhi.io/eclipse-mosquitto:2
 
 COPY --from=builder /build/entrypoint /entrypoint
 
-COPY --from=plugin-builder /client_id_guard.so /usr/local/lib/client_id_guard.so
+COPY --from=plugin-builder --chmod=0644 /client_id_guard.so /usr/local/lib/client_id_guard.so
 
 ENTRYPOINT ["/entrypoint"]
