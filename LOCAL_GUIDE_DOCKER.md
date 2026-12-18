@@ -11,12 +11,15 @@ docker run -it --name mosquitto \
     -p 1883:1883 \
     -p 9001:9001 \
     --rm \
+    --tmpfs /mosquitto/passwd:uid=65532,mode=0700 \
     -v ./mosquitto-local-dev.conf:/mosquitto/config/mosquitto.conf:ro \
     -v ./mosquitto-local-acl.conf:/mosquitto/acl/acl_file:ro \
     -v ./data:/mosquitto/data \
     -v ./log:/mosquitto/log \
     -e MOSQUITTO_USERS='device_pubsub:DevicePassword1!,producer_sub:ProducerPassword1!,alarm_receiver_sub:AlarmReceiverPassword1!,api_devices_pub:ApiDevicesPassword1!' \
     ks89/mosquitto:local
+
+The tmpfs gives the broker's non-root user (UID 65532) a private, writable directory for the generated password file. Docker discards the file when the container stops.
 
 If the logs warn that `/mosquitto/acl/acl_file` is world readable, run `chmod 0700 mosquitto-local-acl.conf` on the host and restart the container.
 The broker can still start today, but newer Mosquitto versions may reject loose ACL file permissions.

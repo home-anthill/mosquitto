@@ -65,6 +65,7 @@ mkdir -p data log
 docker run -it --name mosquitto \
     -p 1883:1883 -p 9001:9001 \
     --rm \
+    --tmpfs /mosquitto/passwd:uid=65532,mode=0700 \
     -v ./mosquitto-local-dev.conf:/mosquitto/config/mosquitto.conf:ro \
     -v ./mosquitto-local-acl.conf:/mosquitto/acl/acl_file:ro \
     -v ./data:/mosquitto/data \

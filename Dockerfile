@@ -10,9 +10,22 @@ COPY entrypoint.go .
 RUN CGO_ENABLED=0 GOOS=linux go build -o entrypoint entrypoint.go
 
 
-# Stage 2: hardened image
+# Stage 2: Compile the broker plugin against the Mosquitto v5 plugin API.
+FROM alpine:3.24 AS plugin-builder
+
+RUN apk add --no-cache build-base mosquitto-dev
+
+COPY plugins/client_id_guard.c /src/client_id_guard.c
+
+RUN cc -std=c11 -Wall -Wextra -Werror -fPIC -shared -fno-builtin -fno-stack-protector -nostdlib \
+    -o /client_id_guard.so /src/client_id_guard.c
+
+
+# Stage 3: Hardened image
 FROM dhi.io/eclipse-mosquitto:2
 
 COPY --from=builder /build/entrypoint /entrypoint
+
+COPY --from=plugin-builder /client_id_guard.so /usr/local/lib/client_id_guard.so
 
 ENTRYPOINT ["/entrypoint"]
