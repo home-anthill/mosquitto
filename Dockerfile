@@ -26,6 +26,7 @@ FROM dhi.io/eclipse-mosquitto:2
 
 COPY --from=builder /build/entrypoint /entrypoint
 
-COPY --from=plugin-builder /client_id_guard.so /client_id_guard.so
+# The Ubuntu Mosquitto AppArmor profile permits plugins under /usr/lib/mosquitto.
+COPY --from=plugin-builder /client_id_guard.so /usr/lib/mosquitto/client_id_guard.so
 
 ENTRYPOINT ["/entrypoint"]
